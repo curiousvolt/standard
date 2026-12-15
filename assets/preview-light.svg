@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320" width="840" height="320">
+  <defs>
+    <pattern id="dots-light" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#d5cbbd" opacity="0.8"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer Primary Parchment Card -->
+  <rect x="0.5" y="0.5" width="839" height="319" rx="6" fill="#f7f2e7" stroke="#ddd3c5"/>
+  <rect x="1" y="37" width="838" height="282" rx="5" fill="url(#dots-light)"/>
+
+  <!-- Window Header Bar -->
+  <path d="M 1 6 Q 1 1 6 1 L 834 1 Q 839 1 839 6 L 839 36 L 1 36 Z" fill="#efe8da"/>
+  <line x1="1" y1="36" x2="839" y2="36" stroke="#ddd3c5"/>
+  <circle cx="18" cy="18.5" r="5" fill="#cf5c55"/>
+  <circle cx="36" cy="18.5" r="5" fill="#d4a024"/>
+  <circle cx="54" cy="18.5" r="5" fill="#5a8f69"/>
+  <text x="420" y="22" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#6e6259">vellum — editorial-engine · localhost:4321</text>
+  <rect x="756" y="9" width="68" height="19" rx="4" fill="#e3efe6" stroke="#5a8f69" stroke-opacity="0.55"/>
+  <text x="790" y="22" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#2f6640">142ms BUILD</text>
+
+  <!-- Left Pane: Markdown Source -->
+  <rect x="20" y="54" width="385" height="246" rx="6" fill="#fcf9f2" stroke="#ddd3c5"/>
+  <text x="36" y="76" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#6e6259">CONTENT / ESSAYS / TOPOLOGY.MD</text>
+  <line x1="20" y1="86" x2="405" y2="86" stroke="#e8dfd1"/>
+
+  <text x="36" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#8a7d72">---</text>
+  <text x="36" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#9c6f0c">title: <tspan fill="#2b2623">"Spectral Graph Layout"</tspan></text>
+  <text x="36" y="144" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#9c6f0c">typography: <tspan fill="#2f6640">serif</tspan></text>
+  <text x="36" y="162" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#8a7d72">---</text>
+
+  <text x="36" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#b5433c"># Eigenvalues of the Laplacian</text>
+  <text x="36" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#423a35">Given adjacency matrix <tspan fill="#2e5e82">[[A]]</tspan> and degree</text>
+  <text x="36" y="228" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#423a35">matrix <tspan fill="#2e5e82">[[D]]</tspan>, the normalized operator is:</text>
+  <text x="36" y="254" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#9c6f0c">$$\mathcal{L} = I - D^{-1/2} A D^{-1/2}$$</text>
+  <text x="36" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#6e6259">3 backlinks indexed · KaTeX compiled</text>
+
+  <!-- Right Pane: Rendered Editorial Preview -->
+  <rect x="421" y="54" width="399" height="246" rx="6" fill="#ffffff" stroke="#ddd3c5"/>
+  <text x="441" y="76" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#9c6f0c">RENDERED PUBLICATION · PRIMARY SERIF</text>
+  <line x1="421" y1="86" x2="820" y2="86" stroke="#e8dfd1"/>
+
+  <text x="441" y="116" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#2b2623">Spectral Graph Layout</text>
+  <text x="441" y="135" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#6e6259">DEC 2026 · 4 MIN READ · 3 LINKED NOTES</text>
+
+  <text x="441" y="164" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#3b342f">Given adjacency matrix <tspan fill="#9c6f0c" text-decoration="underline">A</tspan> and degree matrix <tspan fill="#9c6f0c" text-decoration="underline">D</tspan>,</text>
+  <text x="441" y="183" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#3b342f">the symmetric normalized Laplacian is defined as:</text>
+
+  <rect x="441" y="198" width="359" height="42" rx="4" fill="#f7f2e7" stroke="#ddd3c5"/>
+  <text x="620" y="224" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="15" fill="#2b2623">L = I − D<tspan baseline-shift="super" font-size="10">−1/2</tspan> A D<tspan baseline-shift="super" font-size="10">−1/2</tspan></text>
+
+  <!-- Backlink Chips -->
+  <rect x="441" y="256" width="118" height="24" rx="4" fill="#edf4fa" stroke="#4e7fa3" stroke-opacity="0.55"/>
+  <text x="500" y="272" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#2e5e82">← Adjacency Matrix</text>
+
+  <rect x="567" y="256" width="124" height="24" rx="4" fill="#fbf4e2" stroke="#d4a024" stroke-opacity="0.6"/>
+  <text x="629" y="272" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#8a6108">← Cheeger Inequality</text>
+</svg>
