@@ -77,7 +77,6 @@ Vellum turns plain Markdown repositories into fast, typographically refined web 
     'primaryColor': '#2b2623',
     'primaryTextColor': '#f7f2e7',
     'primaryBorderColor': '#d4a024',
-    'nodeBorder': '#d4a024',
     'lineColor': '#9e8f82',
     'secondaryColor': '#1f1b18',
     'tertiaryColor': '#14110f'
@@ -89,8 +88,15 @@ flowchart LR
     C --> D[[Static Renderer]]
     D --> E@{ shape: cloud, label: "Edge Output" }
 
-    classDef primary fill:#2b2623,stroke:#d4a024,stroke-width:1.5px,color:#f7f2e7
-    class A,B,C,D,E primary
+    classDef gold fill:#2b2623,stroke:#d4a024,stroke-width:1.5px,color:#f7f2e7
+    classDef blue fill:#2b2623,stroke:#4e7fa3,stroke-width:1.5px,color:#f7f2e7
+    classDef sage fill:#2b2623,stroke:#5a8f69,stroke-width:1.5px,color:#f7f2e7
+    classDef red fill:#2b2623,stroke:#cf5c55,stroke-width:1.5px,color:#f7f2e7
+
+    class A,E gold
+    class B blue
+    class C sage
+    class D red
 ```
 
 ---
