@@ -84,12 +84,13 @@ Vellum turns plain Markdown repositories into fast, typographically refined web 
   }
 }}%%
 flowchart LR
-    A@{ shape: docs, label: "Markdown & YAML" }:::primary --> B{{AST Parser}}:::primary
-    B --> C[(Link Graph & Index)]:::primary
-    C --> D[[Static Renderer]]:::primary
-    D --> E@{ shape: cloud, label: "Edge Output" }:::primary
+    A@{ shape: docs, label: "Markdown & YAML" } --> B{{AST Parser}}
+    B --> C[(Link Graph & Index)]
+    C --> D[[Static Renderer]]
+    D --> E@{ shape: cloud, label: "Edge Output" }
 
     classDef primary fill:#2b2623,stroke:#d4a024,stroke-width:1.5px,color:#f7f2e7
+    class A,B,C,D,E primary
 ```
 
 ---
