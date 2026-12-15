@@ -1,9 +1,9 @@
 # Security Policy
 
-<table>
+<table width="100%">
   <thead>
     <tr>
-      <th align="left">
+      <th width="896" align="left">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="./assets/icon-tip-dark.svg" />
           <source media="(prefers-color-scheme: light)" srcset="./assets/icon-tip-light.svg" />
@@ -28,11 +28,32 @@
 
 Security patches are actively backported to the latest minor release line:
 
-| Version | Supported | Notes |
-| :--- | :---: | :--- |
-| `1.4.x` | Yes | Current release — receives security and bug fixes |
-| `1.3.x` | No | Upgrade to `1.4.x` |
-| `< 1.3` | No | End of life |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="180" align="left">Version</th>
+      <th width="140" align="center">Supported</th>
+      <th width="576" align="left">Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>1.4.x</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/supported-5a8f69?style=flat" alt="Supported" /></td>
+      <td>Current release — receives security and bug fixes</td>
+    </tr>
+    <tr>
+      <td><code>1.3.x</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/eol-cf5c55?style=flat" alt="End of life" /></td>
+      <td>Upgrade to <code>1.4.x</code></td>
+    </tr>
+    <tr>
+      <td><code>&lt; 1.3</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/eol-cf5c55?style=flat" alt="End of life" /></td>
+      <td>End of life</td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
@@ -43,11 +64,28 @@ Security patches are actively backported to the latest minor release line:
 
 ### Response Timeline
 
-| Milestone | Target Window |
-| :--- | :--- |
-| Initial acknowledgment | Within **48 hours** |
-| Triage & severity confirmation | Within **5 business days** |
-| Patch & coordinated advisory | Within **14–30 days** |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="340" align="left">Milestone</th>
+      <th width="556" align="left">Target Window</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Initial acknowledgment</td>
+      <td>Within <strong>48 hours</strong></td>
+    </tr>
+    <tr>
+      <td>Triage &amp; severity confirmation</td>
+      <td>Within <strong>5 business days</strong></td>
+    </tr>
+    <tr>
+      <td>Patch &amp; coordinated advisory</td>
+      <td>Within <strong>14–30 days</strong></td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 

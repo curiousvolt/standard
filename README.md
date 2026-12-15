@@ -41,10 +41,10 @@ Vellum turns plain Markdown repositories into fast, typographically refined web 
 
 **Built with:** TypeScript · Unified / Remark · KaTeX · Mermaid · Cloudflare Workers
 
-<table>
+<table width="100%">
   <thead>
     <tr>
-      <th align="left">
+      <th width="896" align="left">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="./assets/icon-tip-dark.svg" />
           <source media="(prefers-color-scheme: light)" srcset="./assets/icon-tip-light.svg" />
@@ -70,22 +70,26 @@ Vellum turns plain Markdown repositories into fast, typographically refined web 
 
 ```mermaid
 %%{init: {
+  'look': 'classic',
   'theme': 'base',
   'themeVariables': {
     'fontFamily': 'Georgia, Times New Roman, serif',
     'primaryColor': '#2b2623',
     'primaryTextColor': '#f7f2e7',
     'primaryBorderColor': '#d4a024',
+    'nodeBorder': '#d4a024',
     'lineColor': '#9e8f82',
     'secondaryColor': '#1f1b18',
     'tertiaryColor': '#14110f'
   }
 }}%%
 flowchart LR
-    A@{ shape: docs, label: "Markdown & YAML" } --> B{{AST Parser}}
-    B --> C[(Link Graph & Index)]
-    C --> D[[Static Renderer]]
-    D --> E@{ shape: cloud, label: "Edge Output" }
+    A@{ shape: docs, label: "Markdown & YAML" }:::primary --> B{{AST Parser}}:::primary
+    B --> C[(Link Graph & Index)]:::primary
+    C --> D[[Static Renderer]]:::primary
+    D --> E@{ shape: cloud, label: "Edge Output" }:::primary
+
+    classDef primary fill:#2b2623,stroke:#d4a024,stroke-width:1.5px,color:#f7f2e7
 ```
 
 ---
@@ -93,10 +97,10 @@ flowchart LR
 <!-- CORE SECTION -->
 ## Quick Start
 
-<table>
+<table width="100%">
   <thead>
     <tr>
-      <th align="left">Prerequisites</th>
+      <th width="896" align="left">Prerequisites</th>
     </tr>
   </thead>
   <tbody>
@@ -121,12 +125,37 @@ npm run dev
 <summary><strong>Configuration &amp; Environment Options</strong></summary>
 <br />
 
-| Option | Default | Description |
-| :--- | :--- | :--- |
-| `contentDir` | `./content` | Source directory for Markdown files |
-| `outDir` | `./dist` | Compiled static output directory |
-| `typography` | `serif` | Base reading preset (`serif`, `sans`, `mono`) |
-| `math` | `true` | Enable build-time KaTeX math rendering |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="200" align="left">Option</th>
+      <th width="160" align="left">Default</th>
+      <th width="536" align="left">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>contentDir</code></td>
+      <td><code>./content</code></td>
+      <td>Source directory for Markdown files</td>
+    </tr>
+    <tr>
+      <td><code>outDir</code></td>
+      <td><code>./dist</code></td>
+      <td>Compiled static output directory</td>
+    </tr>
+    <tr>
+      <td><code>typography</code></td>
+      <td><code>serif</code></td>
+      <td>Base reading preset (<code>serif</code>, <code>sans</code>, <code>mono</code>)</td>
+    </tr>
+    <tr>
+      <td><code>math</code></td>
+      <td><code>true</code></td>
+      <td>Enable build-time KaTeX math rendering</td>
+    </tr>
+  </tbody>
+</table>
 
 </details>
 
@@ -171,12 +200,37 @@ npm run build    # Build production bundle
 <!-- CONDITIONAL SECTION: Include for multi-package repos -->
 ## Ecosystem
 
-| Package | Description | Status |
-| :--- | :--- | :--- |
-| [`@vellum/core`](./packages/core) | Incremental Markdown compiler and AST pipeline | Stable |
-| [`@vellum/cli`](./packages/cli) | Local dev server, watcher, and production bundler | Stable |
-| [`@vellum/graph`](./packages/graph) | Backlink indexer and interactive canvas widget | Beta |
-| [`@vellum/themes`](./packages/themes) | Editorial light/dark presets and print stylesheets | Stable |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="220" align="left">Package</th>
+      <th width="546" align="left">Description</th>
+      <th width="130" align="center">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="./packages/core"><code>@vellum/core</code></a></td>
+      <td>Incremental Markdown compiler and AST pipeline</td>
+      <td align="center"><img src="https://img.shields.io/badge/stable-5a8f69?style=flat" alt="Stable" /></td>
+    </tr>
+    <tr>
+      <td><a href="./packages/cli"><code>@vellum/cli</code></a></td>
+      <td>Local dev server, watcher, and production bundler</td>
+      <td align="center"><img src="https://img.shields.io/badge/stable-5a8f69?style=flat" alt="Stable" /></td>
+    </tr>
+    <tr>
+      <td><a href="./packages/graph"><code>@vellum/graph</code></a></td>
+      <td>Backlink indexer and interactive canvas widget</td>
+      <td align="center"><img src="https://img.shields.io/badge/beta-d4a024?style=flat" alt="Beta" /></td>
+    </tr>
+    <tr>
+      <td><a href="./packages/themes"><code>@vellum/themes</code></a></td>
+      <td>Editorial light/dark presets and print stylesheets</td>
+      <td align="center"><img src="https://img.shields.io/badge/stable-5a8f69?style=flat" alt="Stable" /></td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
