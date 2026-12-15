@@ -122,66 +122,78 @@ cd my-site
 npm run dev
 ```
 
-<details>
-<summary><strong>Configuration &amp; Environment Options</strong></summary>
-<br />
-
 <table width="100%">
-  <thead>
-    <tr>
-      <th width="200" align="left">Option</th>
-      <th width="160" align="left">Default</th>
-      <th width="536" align="left">Description</th>
-    </tr>
-  </thead>
   <tbody>
     <tr>
-      <td><code>contentDir</code></td>
-      <td><code>./content</code></td>
-      <td>Source directory for Markdown files</td>
-    </tr>
-    <tr>
-      <td><code>outDir</code></td>
-      <td><code>./dist</code></td>
-      <td>Compiled static output directory</td>
-    </tr>
-    <tr>
-      <td><code>typography</code></td>
-      <td><code>serif</code></td>
-      <td>Base reading preset (<code>serif</code>, <code>sans</code>, <code>mono</code>)</td>
-    </tr>
-    <tr>
-      <td><code>math</code></td>
-      <td><code>true</code></td>
-      <td>Enable build-time KaTeX math rendering</td>
+      <td width="896">
+        <details>
+          <summary><strong>Configuration &amp; Environment Options</strong></summary>
+          <br />
+          <table width="100%">
+            <thead>
+              <tr>
+                <th width="200" align="left">Option</th>
+                <th width="160" align="left">Default</th>
+                <th width="510" align="left">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>contentDir</code></td>
+                <td><code>./content</code></td>
+                <td>Source directory for Markdown files</td>
+              </tr>
+              <tr>
+                <td><code>outDir</code></td>
+                <td><code>./dist</code></td>
+                <td>Compiled static output directory</td>
+              </tr>
+              <tr>
+                <td><code>typography</code></td>
+                <td><code>serif</code></td>
+                <td>Base reading preset (<code>serif</code>, <code>sans</code>, <code>mono</code>)</td>
+              </tr>
+              <tr>
+                <td><code>math</code></td>
+                <td><code>true</code></td>
+                <td>Enable build-time KaTeX math rendering</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+      </td>
     </tr>
   </tbody>
 </table>
 
-</details>
-
-<details>
-<summary><strong>Local Development &amp; Testing</strong></summary>
-<br />
-
-```bash
-git clone https://github.com/curiousvolt/standard.git
+<table width="100%">
+  <tbody>
+    <tr>
+      <td width="896">
+        <details>
+          <summary><strong>Local Development &amp; Testing</strong></summary>
+          <br />
+          <pre lang="bash"><code>git clone https://github.com/curiousvolt/standard.git
 cd standard
 cp .env.example .env
 npm install
 npm run dev      # Start local dev server
 npm test         # Run unit and integration tests
-npm run build    # Build production bundle
-```
+npm run build    # Build production bundle</code></pre>
+        </details>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-</details>
-
-<details>
-<summary><strong>Project Structure</strong></summary>
-<br />
-
-```text
-.
+<table width="100%">
+  <tbody>
+    <tr>
+      <td width="896">
+        <details>
+          <summary><strong>Project Structure</strong></summary>
+          <br />
+          <pre><code>.
 ├── assets/          # Theme-aware wordmark, tip icons, and preview SVGs
 ├── packages/
 │   ├── core/        # Incremental Markdown compiler and AST pipeline
@@ -191,10 +203,12 @@ npm run build    # Build production bundle
 ├── tests/           # Unit and snapshot test suites
 ├── LICENSE          # MIT license
 ├── README.md        # Repository standard documentation
-└── SECURITY.md      # Vulnerability reporting policy
-```
-
-</details>
+└── SECURITY.md      # Vulnerability reporting policy</code></pre>
+        </details>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
