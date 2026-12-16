@@ -65,6 +65,19 @@ Vellum turns plain Markdown repositories into fast, typographically refined web 
 
 ---
 
+<!-- LATEX STANDARD -->
+## LaTeX Standard (`latex/`)
+
+This repository also includes the **Classic Academic LaTeX Standard** ([`latex/`](./latex)) — a modular design system (`primary-theme.sty`, `primary-diagrams.sty`), reusable TikZ/CircuiTikZ/PGFPlots snippets, 9 ready-to-compile templates, and [`AGENTS.md`](./latex/AGENTS.md) for AI-assisted document generation.
+
+**Copy-paste prompt for AI agents:**
+
+```text
+Follow `curiousvolt/standard/latex/AGENTS.md` strictly. Pick the matching template from `latex/examples/`, compose exclusively with `primary-theme.sty` and `primary-diagrams.sty`, and obey all visual guardrails.
+```
+
+---
+
 <!-- CONDITIONAL SECTION: Include for multi-component projects -->
 ## Architecture
 
