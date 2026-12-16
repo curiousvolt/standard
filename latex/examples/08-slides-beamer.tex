@@ -1,0 +1,40 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[beamer]{primary-theme}
+\usepackage{primary-diagrams}
+
+\title{Mixed-Signal Acquisition \& Filter Architecture}
+\subtitle{Anti-Aliasing Front-Ends and Synchronous SPI Interfacing}
+\author{Aman Kumar}
+\date{December 16, 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\section{1. Analog Front-End}
+\begin{frame}{Anti-Aliasing Stage Design}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \centering
+      \resizebox{\linewidth}{!}{\input{snippets/circuits.tex}}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{itemize}
+        \item Attenuates out-of-band noise above Nyquist ($f_N = f_s / 2$) at $-20\,\si{\decibel}/\text{dec}$.
+        \item Size $C \ge 20\,C_{\text{sample}}$ to limit charge-kickback droop below $0.5\,\text{LSB}$.
+        \item Corner frequency $f_c = (2\pi RC)^{-1} \approx \SI{9.95}{\kilo\hertz}$.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{2. Transient Dynamics}
+\begin{frame}{Second-Order Step Settling}
+  \centering
+  \resizebox{0.82\textwidth}{!}{\input{snippets/waveforms.tex}}
+\end{frame}
+
+\end{document}

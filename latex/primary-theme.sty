@@ -1,0 +1,256 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{primary-theme}[2026/12/16 v3.0.0 Classic Academic LaTeX Design System]
+
+% ------------------------------------------------------------------------------
+% 1. Package Options: [book], [compact], [beamer]
+% ------------------------------------------------------------------------------
+\newif\if@primarybook
+\newif\if@primarycompact
+\newif\if@primarybeamer
+\@primarybookfalse
+\@primarycompactfalse
+\@primarybeamerfalse
+
+\DeclareOption{book}{\@primarybooktrue}
+\DeclareOption{compact}{\@primarycompacttrue}
+\DeclareOption{beamer}{\@primarybeamertrue}
+\ProcessOptions\relax
+
+% ------------------------------------------------------------------------------
+% 2. Core Typography & Semantic Diagram Color Tokens
+% ------------------------------------------------------------------------------
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{lmodern}
+\RequirePackage{microtype}
+\RequirePackage{xcolor}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\RequirePackage{graphicx}
+\RequirePackage{siunitx}
+
+% Binary CS units (compatible with siunitx v2 and v3)
+\DeclareSIUnit\byte{B}
+\DeclareSIUnit\kibi{Ki}
+\DeclareSIUnit\mebi{Mi}
+\DeclareSIUnit\gibi{Gi}
+
+% Monochrome Ink & Rule Tokens (Prose, Tables, Code)
+\definecolor{InkPrimary}{HTML}{000000}
+\definecolor{InkSecondary}{HTML}{27272A}
+\definecolor{InkMuted}{HTML}{52525B}
+\definecolor{RuleHairline}{HTML}{D4D4D8}
+\definecolor{RuleStrong}{HTML}{18181B}
+
+% Semantic Multi-Color Tokens (Strictly for Diagrams, Circuits & Plots)
+\definecolor{DiagBlue}{HTML}{1D4ED8}
+\definecolor{DiagTeal}{HTML}{0F766E}
+\definecolor{DiagAmber}{HTML}{B45309}
+\definecolor{DiagCrimson}{HTML}{B91C1C}
+\definecolor{DiagSlate}{HTML}{475569}
+
+% ------------------------------------------------------------------------------
+% 3. Non-Beamer Page Geometry, Headers, Theorems, Lists, Code & Cross-Refs
+% ------------------------------------------------------------------------------
+\if@primarybeamer
+  % Minimalist pure-white Beamer styling (zero heavy bars or drop shadows)
+  \usetheme{default}
+  \usecolortheme{default}
+  \usefonttheme{professionalfonts}
+  \setbeamertemplate{navigation symbols}{}
+  \setbeamercolor{normal text}{fg=InkPrimary, bg=white}
+  \setbeamercolor{structure}{fg=InkPrimary}
+  \setbeamercolor{frametitle}{fg=InkPrimary, bg=white}
+  \setbeamercolor{title}{fg=InkPrimary}
+  \setbeamercolor{subtitle}{fg=InkMuted}
+  \setbeamercolor{author}{fg=InkSecondary}
+  \setbeamercolor{date}{fg=InkMuted}
+  \setbeamercolor{itemize item}{fg=InkPrimary}
+  \setbeamercolor{itemize subitem}{fg=InkMuted}
+  \setbeamerfont{title}{size=\Large, series=\bfseries}
+  \setbeamerfont{frametitle}{size=\large, series=\bfseries}
+  \setbeamertemplate{frametitle}{%
+    \vspace{6pt}%
+    \ifx\insertsectionhead\@empty\else
+      {\scriptsize\itshape\color{InkMuted}\insertsectionhead}\par\vspace{2pt}%
+    \fi
+    {\usebeamerfont{frametitle}\insertframetitle}\par\vspace{3pt}%
+    {\color{RuleHairline}\hrule height 0.5pt}%
+  }
+  \setbeamertemplate{footline}{%
+    \leavevmode%
+    \hbox{%
+      \begin{beamercolorbox}[wd=\paperwidth, ht=2.6ex, dp=1.2ex, leftskip=1.8em, rightskip=1.8em]{normal text}%
+        {\color{RuleHairline}\hrule height 0.4pt}\vspace{3pt}%
+        {\scriptsize\color{InkMuted}\insertshorttitle\hfill\insertframenumber\,/\,\inserttotalframenumber}%
+      \end{beamercolorbox}%
+    }%
+  }
+\else
+  \RequirePackage{geometry}
+  \RequirePackage{amsthm}
+  \RequirePackage{enumitem}
+  \RequirePackage{caption}
+  \RequirePackage{fancyhdr}
+  \RequirePackage{listings}
+  \RequirePackage{algorithm}
+  \RequirePackage[noend]{algpseudocode}
+  \RequirePackage[hidelinks]{hyperref}
+  \RequirePackage[capitalize,nameinlink]{cleveref}
+
+  % Page geometry
+  \if@primarycompact
+    \geometry{margin=0.4in, headheight=12pt, headsep=6pt, footskip=14pt}
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{3pt}
+  \else\if@primarybook
+    \geometry{a4paper, top=26mm, bottom=26mm, inner=28mm, outer=24mm, headheight=14pt}
+    \pagestyle{fancy}
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\headrule}{\hbox to\headwidth{\color{RuleHairline}\leaders\hrule height \headrulewidth\hfill}}
+    \fancyhead[LE,RO]{\small\thepage}
+    \fancyhead[RE]{\small\itshape\nouppercase{\leftmark}}
+    \fancyhead[LO]{\small\itshape\nouppercase{\rightmark}}
+    \fancypagestyle{plain}{%
+      \fancyhf{}%
+      \renewcommand{\headrulewidth}{0pt}%
+      \fancyfoot[C]{\small\thepage}%
+    }
+  \else
+    \geometry{a4paper, margin=25mm}
+    \pagestyle{plain}
+  \fi\fi
+
+  % Captions (native academic serif, bold label)
+  \captionsetup{
+    font=small,
+    labelfont=bf,
+    labelsep=period,
+    skip=6pt
+  }
+
+  % Lists
+  \setlist[itemize]{itemsep=2pt, topsep=4pt}
+  \setlist[enumerate]{itemsep=2pt, topsep=4pt}
+
+  % Classic Academic amsthm Environments (Zero Left Bars, Zero Shaded Fills)
+  \theoremstyle{plain}
+  \if@primarybook
+    \newtheorem{theorem}{Theorem}[chapter]
+    \newtheorem{lemma}[theorem]{Lemma}
+    \newtheorem{corollary}[theorem]{Corollary}
+    \newtheorem{proposition}[theorem]{Proposition}
+  \else
+    \newtheorem{theorem}{Theorem}
+    \newtheorem{lemma}{Lemma}
+    \newtheorem{corollary}{Corollary}
+    \newtheorem{proposition}{Proposition}
+  \fi
+
+  \theoremstyle{definition}
+  \if@primarybook
+    \newtheorem{definition}{Definition}[chapter]
+    \newtheorem{example}{Example}[chapter]
+  \else
+    \newtheorem{definition}{Definition}
+    \newtheorem{example}{Example}
+  \fi
+
+  \theoremstyle{remark}
+  \if@primarybook
+    \newtheorem{remark}{Remark}[chapter]
+  \else
+    \newtheorem{remark}{Remark}
+  \fi
+
+  % Custom Languages for Listings (Rust & SystemVerilog)
+  \lstdefinelanguage{Rust}{
+    morekeywords={as,async,await,break,const,continue,crate,dyn,else,enum,extern,
+      false,fn,for,if,impl,in,let,loop,match,mod,move,mut,pub,ref,return,self,
+      Self,static,struct,super,trait,true,type,unsafe,use,where,while},
+    sensitive=true,
+    morecomment=[l]{//},
+    morecomment=[s]{/*}{*/},
+    morestring=[b]"
+  }
+  \lstdefinelanguage{SystemVerilog}{
+    morekeywords={module,endmodule,input,output,inout,logic,wire,reg,always_ff,
+      always_comb,posedge,negedge,if,else,case,endcase,typedef,enum,localparam,
+      parameter,assign,begin,end,default,return,function,endfunction},
+    sensitive=true,
+    morecomment=[l]{//},
+    morecomment=[s]{/*}{*/},
+    morestring=[b]"
+  }
+
+  % Clean Top/Bottom-Rule Code Listings (No Shaded Background, No Left Bar)
+  \lstdefinestyle{primarycode}{
+    basicstyle=\ttfamily\footnotesize\color{InkPrimary},
+    keywordstyle=\bfseries\color{InkPrimary},
+    commentstyle=\itshape\color{InkMuted},
+    stringstyle=\color{InkSecondary},
+    numberstyle=\tiny\color{InkMuted},
+    numbers=left,
+    numbersep=8pt,
+    frame=tb,
+    framerule=0.5pt,
+    rulecolor=\color{RuleHairline},
+    aboveskip=10pt,
+    belowskip=10pt,
+    xleftmargin=14pt,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=2,
+    captionpos=b
+  }
+  \lstset{style=primarycode}
+
+  % Algorithm floating style (classic ruled top/mid/bottom rules)
+  \floatstyle{ruled}
+  \restylefloat{algorithm}
+\fi
+
+% ------------------------------------------------------------------------------
+% 4. Utility-First Editorial Macros (Tailwind-Style Composable Helpers)
+% ------------------------------------------------------------------------------
+\newcommand{\pcode}[1]{\texttt{\small #1}}
+\newcommand{\pkey}[1]{\fbox{\ttfamily\scriptsize #1}}
+\newcommand{\prule}{\par\vspace{4pt}\noindent\textcolor{RuleHairline}{\rule{\linewidth}{0.4pt}}\par\vspace{4pt}}
+\newcommand{\pdouble}{\par\vspace{3pt}\noindent\textcolor{RuleStrong}{\rule{\linewidth}{0.8pt}}\\[-7.5pt]\noindent\textcolor{RuleStrong}{\rule{\linewidth}{0.4pt}}\par\vspace{5pt}}
+
+% Editorial Highlight Block: Thin Top & Bottom Rules Only (Zero Left Line)
+\newenvironment{bookhighlight}[1][]{%
+  \par\addvspace{8pt}%
+  \noindent\textcolor{RuleStrong}{\rule{\linewidth}{0.6pt}}\par\nobreak\vspace{4pt}%
+  \if\relax\detokenize{#1}\relax\else
+    {\small\bfseries\scshape #1}\par\nobreak\vspace{2pt}%
+  \fi
+  \small
+}{%
+  \par\nobreak\vspace{4pt}%
+  \noindent\textcolor{RuleStrong}{\rule{\linewidth}{0.6pt}}%
+  \par\addvspace{8pt}%
+}
+
+% Workbook Dotted Answer Lines: \workbooklines{3}
+\newcount\primary@linecount
+\newcommand{\workbooklines}[1]{%
+  \primary@linecount=0\relax
+  \loop\ifnum\primary@linecount<#1\relax
+    \par\vspace{13pt}\noindent\textcolor{RuleHairline}{\dotfill}%
+    \advance\primary@linecount by 1\relax
+  \repeat
+  \par\vspace{4pt}%
+}
+
+% Compact Cheat-Sheet Section Header (Top & Bottom Hairlines, Small Caps)
+\newcommand{\cheatsec}[1]{%
+  \par\addvspace{5pt}%
+  \noindent\textcolor{RuleStrong}{\rule{\linewidth}{0.6pt}}\par\nobreak\vspace{1.5pt}%
+  \noindent{\footnotesize\bfseries\scshape #1}\par\nobreak\vspace{1.5pt}%
+  \noindent\textcolor{RuleHairline}{\rule{\linewidth}{0.4pt}}\par\nobreak\vspace{3pt}%
+}

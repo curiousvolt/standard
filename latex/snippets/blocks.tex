@@ -1,0 +1,19 @@
+% Reusable Snippet: Two-Tier Rectangular Block Architecture
+\begin{tikzpicture}[node distance=0.75cm and 0.95cm]
+  \node[pblock blue] (client) {Client Request\\{\scriptsize\normalfont HTTP / gRPC}};
+  \node[pblock, right=of client] (gateway) {Ingress Proxy\\{\scriptsize\normalfont Rate Limit}};
+  \node[pblock teal, right=of gateway] (worker) {Stateless Worker\\{\scriptsize\normalfont Compute Pool}};
+  \node[pblock amber, below=0.85cm of worker] (cache) {Read-Through Cache\\{\scriptsize\normalfont In-Memory LRU}};
+  \node[pblock slate, left=of cache] (store) {Primary Store\\{\scriptsize\normalfont Durable WAL}};
+
+  \begin{scope}[on background layer]
+    \node[pcontainer, fit=(gateway)(worker)(cache)(store),
+      label={[font=\scriptsize\bfseries, text=DiagSlate]above:Service Boundary}] {};
+  \end{scope}
+
+  \draw[parrow] (client) -- (gateway);
+  \draw[parrow] (gateway) -- (worker);
+  \draw[pbiarrow] (worker) -- node[right, font=\scriptsize] {hit / fill} (cache);
+  \draw[pdasharrow] (cache) -- node[above, font=\scriptsize] {miss} (store);
+  \draw[parrow] (worker.south west) -- node[above left, font=\scriptsize] {write} (store.north east);
+\end{tikzpicture}

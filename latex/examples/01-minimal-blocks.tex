@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+
+\usepackage{primary-theme}
+\usepackage{primary-diagrams}
+
+\title{Bounded-Latency Service Architecture with Read-Through Caching}
+\author{Aman Kumar}
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Problem Formulation}
+
+Modern read-heavy backend services require predictable tail latency under bursty workloads. Rather than scaling durable storage horizontally for transient read spikes, an ingress proxy routes requests to stateless workers backed by an in-memory cache and a write-ahead logged primary store.
+
+\begin{definition}[Effective Read Latency]
+Let $h \in [0, 1]$ denote the cache hit ratio, $t_{\text{hit}}$ the in-memory lookup time, and $t_{\text{miss}}$ the round-trip storage penalty. The expected request latency is
+\begin{equation}
+  T_{\text{eff}} = t_{\text{hit}} + (1 - h)\, t_{\text{miss}}.
+  \label{eq:effective-latency}
+\end{equation}
+\end{definition}
+
+When $t_{\text{miss}} \gg t_{\text{hit}}$, even a small degradation in hit ratio dominates tail latency. \Cref{fig:service-blocks} illustrates the minimal two-tier request flow across the service boundary.
+
+\begin{figure}[htbp]
+  \centering
+  \input{snippets/blocks.tex}
+  \caption{Two-tier stateless worker architecture with a read-through LRU cache and durable WAL store.}
+  \label{fig:service-blocks}
+\end{figure}
+
+\section{Latency Budget Breakdown}
+
+\Cref{tab:latency-budget} summarizes representative per-hop budgets for a \SI{10}{\milli\second} $p_{99}$ service-level objective.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Representative Per-Hop Latency Budget for Read-Through Request Processing.}
+  \label{tab:latency-budget}
+  \begin{tabularx}{0.88\linewidth}{@{} l r X @{}}
+    \toprule
+    \textbf{Stage} & \textbf{Budget} & \textbf{Primary Bottleneck} \\
+    \midrule
+    Ingress Proxy & \SI{0.6}{\milli\second} & TLS termination and token-bucket check \\
+    Stateless Worker & \SI{1.4}{\milli\second} & Serialization and authorization logic \\
+    Read-Through Cache & \SI{0.4}{\milli\second} & Memory-bus lookup (\pcode{GET key}) \\
+    Primary WAL Store & \SI{6.5}{\milli\second} & NVMe page read on cache miss \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{remark}
+To prevent cache stampedes on cold keys, coalesce concurrent misses for the same key inside the worker layer before querying the primary store.
+\end{remark}
+
+\end{document}

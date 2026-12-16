@@ -1,0 +1,30 @@
+% Reusable Snippet: Second-Order Underdamped vs. Critically Damped Step Response
+\begin{tikzpicture}
+  \begin{axis}[
+    primaryplot,
+    title={Normalized Second-Order Step Response ($\omega_n = \SI{10}{\radian\per\second}$)},
+    xlabel={Normalized Time $\omega_n t$ (\si{\radian})},
+    ylabel={Amplitude $y(t) / V_{\text{step}}$},
+    xmin=0, xmax=12,
+    ymin=0, ymax=1.6,
+    xtick={0,2,4,6,8,10,12},
+    ytick={0,0.5,1.0,1.5},
+    minor x tick num=1,
+    minor y tick num=1,
+    legend pos=south east
+  ]
+    \addplot[DiagSlate, dashed, line width=0.85pt, domain=0:12, samples=2] {1.0};
+    \addlegendentry{Steady-State Target ($1.0$)}
+
+    \addplot[DiagBlue, line width=1.35pt, domain=0:12, samples=220]
+      {1 - (exp(-0.25*x)/sqrt(1 - 0.25^2)) * sin(deg(sqrt(1 - 0.25^2)*x) + acos(0.25))};
+    \addlegendentry{Underdamped ($\zeta = 0.25$)}
+
+    \addplot[DiagTeal, line width=1.3pt, domain=0:12, samples=160]
+      {1 - (1 + x)*exp(-x)};
+    \addlegendentry{Critically Damped ($\zeta = 1.0$)}
+
+    \addplot[only marks, mark=*, mark size=2.1pt, DiagCrimson] coordinates {(3.24, 1.444)};
+    \plotcallout{3.65}{1.44}{west}{Peak Overshoot $+44.4\%$}
+  \end{axis}
+\end{tikzpicture}

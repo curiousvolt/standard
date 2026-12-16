@@ -1,0 +1,112 @@
+\documentclass[9pt,landscape]{article}
+
+\usepackage[compact]{primary-theme}
+\usepackage{primary-diagrams}
+\usepackage{multicol}
+
+\setlength{\columnsep}{14pt}
+\setlength{\columnseprule}{0.4pt}
+\def\columnseprulecolor{\color{RuleHairline}}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent{\large\bfseries Electrical \& Computer Systems Quick Reference}
+\hfill{\small\itshape Signals, Digital Timing \& Algorithms}
+\pdouble
+
+\begin{multicols*}{3}
+
+\cheatsec{\S 1\quad Signals \& Laplace Transforms}
+\begin{tabularx}{\linewidth}{@{} l X @{}}
+  First-Order LPF & $H(s) = \dfrac{1}{1 + sRC},\; f_c = \dfrac{1}{2\pi RC}$ \\[8pt]
+  Second-Order & $H(s) = \dfrac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$ \\[8pt]
+  Damped Freq. & $\omega_d = \omega_n\sqrt{1 - \zeta^2}$ \\[6pt]
+  Peak Overshoot & $M_p = \exp\!\left(-\dfrac{\pi\zeta}{\sqrt{1 - \zeta^2}}\right)$ \\[6pt]
+  Nyquist Rate & $f_s > 2 f_{\max}$ \\
+\end{tabularx}
+
+\cheatsec{\S 2\quad Operational Amplifiers}
+\begin{tabularx}{\linewidth}{@{} l X @{}}
+  Inverting Gain & $A_v = -\dfrac{R_f}{R_{\text{in}}}$ \\[7pt]
+  Non-Inverting & $A_v = 1 + \dfrac{R_f}{R_1}$ \\[7pt]
+  GBW Product & $f_{-3\text{dB}} = \text{GBW} / |A_v|$ \\
+\end{tabularx}
+
+\cheatsec{\S 3\quad Decibel Conversions}
+\begin{tabularx}{\linewidth}{@{} r r r @{}}
+  \toprule
+  \textbf{Ratio} & \textbf{Voltage (\si{\decibel})} & \textbf{Power (\si{\decibel})} \\
+  \midrule
+  $2\times$ & $+6.02$ & $+3.01$ \\
+  $\sqrt{2}\times$ & $+3.01$ & $+1.51$ \\
+  $10\times$ & $+20.00$ & $+10.00$ \\
+  \bottomrule
+\end{tabularx}
+
+\columnbreak
+
+\cheatsec{\S 4\quad Setup \& Hold Timing}
+\begin{center}
+\begin{tikzpicture}[x=0.62cm, y=0.55cm]
+  \draw[DiagCrimson, line width=0.9pt] (0,0) -- (2.5,0) -- (2.5,0.9) -- (5.5,0.9);
+  \node[left, font=\tiny\ttfamily\bfseries] at (-0.1,0.45) {CLK};
+  \draw[DiagBlue, line width=0.9pt] (0,-1.3) -- (1.3,-1.3) -- (1.6,-0.5) -- (3.8,-0.5) -- (4.1,-1.3) -- (5.5,-1.3);
+  \node[left, font=\tiny\ttfamily\bfseries] at (-0.1,-0.9) {DATA};
+  \timingsetuphold{2.5}{0.9}{0.8}{-1.5}{1.0}
+\end{tikzpicture}
+\end{center}
+\[
+  T_{\text{clk}} \ge t_{\text{cq}} + t_{\text{comb,max}} + t_{\text{su}} - t_{\text{skew}}
+\]
+\[
+  t_{\text{cq,min}} + t_{\text{comb,min}} \ge t_{\text{h}} + t_{\text{skew}}
+\]
+
+\cheatsec{\S 5\quad Cache \& Memory}
+\begin{tabularx}{\linewidth}{@{} l X @{}}
+  AMAT & $t_{\text{hit}} + m \cdot t_{\text{miss}}$ \\
+  Set Count & $S = C / (B \cdot A)$ \\
+  Tag Width & $W_{\text{addr}} - \log_2 S - \log_2 B$ \\
+\end{tabularx}
+
+\cheatsec{\S 6\quad SPI Modes}
+\begin{tabularx}{\linewidth}{@{} c c c X @{}}
+  \toprule
+  \textbf{Mode} & \textbf{CPOL} & \textbf{CPHA} & \textbf{Sample Edge} \\
+  \midrule
+  0 & 0 & 0 & Rising (idle low) \\
+  1 & 0 & 1 & Falling (idle low) \\
+  2 & 1 & 0 & Falling (idle high) \\
+  3 & 1 & 1 & Rising (idle high) \\
+  \bottomrule
+\end{tabularx}
+
+\columnbreak
+
+\cheatsec{\S 7\quad Master Theorem}
+For $T(n) = a\,T(n/b) + f(n)$ with $c_{\text{crit}} = \log_b a$:
+\begin{enumerate}
+  \item $f(n) = O(n^{c_{\text{crit}}-\varepsilon}) \implies \Theta(n^{c_{\text{crit}}})$
+  \item $f(n) = \Theta(n^{c_{\text{crit}}}\log^k n) \implies \Theta(n^{c_{\text{crit}}}\log^{k+1} n)$
+  \item $f(n) = \Omega(n^{c_{\text{crit}}+\varepsilon}) \implies \Theta(f(n))$
+\end{enumerate}
+
+\cheatsec{\S 8\quad Graph & Heap Bounds}
+\begin{tabularx}{\linewidth}{@{} l X @{}}
+  BFS / DFS & $O(V + E)$ \\
+  Dijkstra (Heap) & $O((V + E)\log V)$ \\
+  Bellman--Ford & $O(VE)$ \\
+  Kruskal MST & $O(E \log V)$ \\
+  Binary Heap & Parent $\lfloor (i-1)/2 \rfloor$, Child $2i+1, 2i+2$ \\
+\end{tabularx}
+
+\cheatsec{\S 9\quad Bloom Filter Sizing}
+\begin{tabularx}{\linewidth}{@{} l X @{}}
+  Optimal $k$ & $k = \dfrac{m}{n}\ln 2 \approx 0.693\,\dfrac{m}{n}$ \\[6pt]
+  False Pos. & $p \approx 0.6185^{m/n}$ \\
+\end{tabularx}
+
+\end{multicols*}
+\end{document}

@@ -1,0 +1,23 @@
+% Reusable Snippet: Mixed-Signal Pipeline & 32-Bit Memory-Mapped Control Register
+\begin{tikzpicture}[node distance=0.65cm]
+  % Top Row: Mixed-Signal Acquisition Pipeline
+  \node[pblock amber] (sensor) {Analog Sensor\\{\scriptsize\normalfont $0\text{--}\SI{3.3}{\volt}$}};
+  \node[pblock blue, right=of sensor] (aaf) {RC Anti-Alias\\{\scriptsize\normalfont $f_c = \SI{9.95}{\kilo\hertz}$}};
+  \node[pblock teal, right=of aaf] (adc) {12-Bit SAR ADC\\{\scriptsize\normalfont $f_s = \SI{250}{\kilo\hertz}$}};
+  \node[pblock crimson, right=of adc] (spi) {SPI DMA FIFO\\{\scriptsize\normalfont Mode 0 Host}};
+
+  \draw[parrow] (sensor) -- (aaf);
+  \draw[parrow] (aaf) -- (adc);
+  \draw[parrow] (adc) -- (spi);
+
+  % Bottom Row: Memory-Mapped Control Register Bitfield (ADC_CTRL)
+  \node[anchor=west, font=\footnotesize\ttfamily\bfseries, text=InkPrimary]
+    at ($(sensor.south west) + (0, -0.82)$) {ADC\_CTRL (0x4001\_2000)};
+
+  \begin{scope}[shift={($(sensor.south west) + (0, -1.78)$)}]
+    \regfield{0.0}{5.5}{31}{8}{RESERVED [31:8]}{DiagSlate}
+    \regfield{5.5}{8.2}{7}{4}{OSR[3:0]}{DiagBlue}
+    \regfield{8.2}{10.4}{3}{1}{CH[2:0]}{DiagAmber}
+    \regfield{10.4}{11.7}{0}{}{EN}{DiagTeal}
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,49 @@
+% Reusable Snippet: Compact RC Low-Pass Anti-Aliasing Filter (Natural Aspect Ratio)
+\begin{circuitikz}[scale=0.95, transform shape]
+  % Input AC source and series resistor
+  \draw (0,0) node[ground] {}
+    to[sV, l=$V_{\text{in}}(t)$] (0,2.2)
+    to[short, -o] (0.55,2.2)
+    to[R, l=$R = \SI{1.6}{\kilo\ohm}$, i>^=$i(t)$, color=DiagBlue] (3.15,2.2)
+    -- (3.75,2.2) node[circ] (vout) {};
+
+  % Shunt capacitor to ground
+  \draw (vout)
+    to[C, l_=$C = \SI{10}{\nano\farad}$, color=DiagTeal] (3.75,0)
+    node[ground] {};
+
+  % Output voltage probe & ADC input annotation
+  \draw (vout) -- (4.55,2.2) node[ocirc] {};
+  \node[vprobe, above=4pt] at (vout) {$V_{\text{out}}(t)$};
+  \node[circuit note, right=6pt, align=left] at (4.55,2.2)
+    {To SAR ADC\\$f_c \approx \SI{9.95}{\kilo\hertz}$};
+
+  % Ground return
+  \draw (0,0) -- (3.75,0);
+\end{circuitikz}
+
+% ------------------------------------------------------------------------------
+% Additional Ready-to-Uncomment Primitives:
+%
+% [1] Non-Inverting Operational Amplifier:
+% \begin{circuitikz}[scale=0.85, transform shape]
+%   \draw (0,0) node[op amp] (op) {}
+%     (op.+) to[short, -o] ++(-0.8,0) node[left] {$V_{\text{in}}$}
+%     (op.-) -- ++(0,-1.1) coordinate (fb)
+%     to[R, l_=$R_1$] ++(0,-1.5) node[ground] {}
+%     (fb) to[R, l=$R_f$] (fb -| op.out) -- (op.out)
+%     (op.out) to[short, -o] ++(0.8,0) node[right] {$V_{\text{out}}$};
+% \end{circuitikz}
+%
+% [2] Static CMOS Inverter:
+% \begin{circuitikz}[scale=0.85, transform shape]
+%   \draw (0,2.6) node[vcc] {$V_{\text{DD}}$}
+%     node[pmos, anchor=source] (p) {}
+%     (p.drain) -- (0,0.8) coordinate (out)
+%     node[nmos, anchor=drain] (n) {}
+%     (n.source) node[ground] {}
+%     (p.gate) -- (n.gate) coordinate[midway] (in)
+%     (in) to[short, -o] ++(-0.8,0) node[left] {$V_{\text{in}}$}
+%     (out) to[short, *-o] ++(1.0,0) node[right] {$V_{\text{out}}$};
+% \end{circuitikz}
+% ------------------------------------------------------------------------------

@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+
+\usepackage{primary-theme}
+\usepackage{primary-diagrams}
+
+\title{Storage Engine Internals: LSM-Trees and B+Tree Page Splits}
+\author{Aman Kumar}
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Write-Optimized Log-Structured Merge-Trees}
+
+Write-intensive workloads suffer random I/O amplification when updating in-place B+Tree pages directly on disk. A Log-Structured Merge-Tree (LSM-Tree)~\cite{oneil1996lsm} converts random mutations into sequential writes by appending to an on-disk Write-Ahead Log (WAL) and buffering sorted entries in an in-memory MemTable before flushing immutable Sorted String Tables (SSTables) across exponentially growing levels $L_0, L_1, \dots, L_k$.
+
+\begin{theorem}[Bloom Filter False-Positive Bound]
+Given $m$ filter bits, $n$ inserted keys, and $k = \frac{m}{n}\ln 2$ independent hash functions, the false-positive probability $p$ of querying an SSTable that does not contain the target key satisfies
+\begin{equation}
+  p \approx \left(1 - e^{-kn/m}\right)^k = 2^{-k} \approx 0.6185^{m/n}.
+  \label{eq:bloom-fp}
+\end{equation}
+\end{theorem}
+
+\section{B+Tree Leaf-Page Splitting}
+
+In contrast, read-optimized relational engines rely on balanced B+Trees where all payload pointers reside in doubly-linked leaf pages. When an insertion overflows a leaf of order $M$, the page splits evenly and promotes its median separator key into the parent internal node (\cref{fig:btree-split}).
+
+\begin{figure}[htbp]
+  \centering
+  \input{snippets/cs-structures.tex}
+  \caption{B+Tree internal index page referencing doubly-linked leaf pages after promoting separator key \pcode{42}.}
+  \label{fig:btree-split}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Asymptotic I/O Trade-offs Between B+Tree and Leveled LSM-Tree Storage Engines.}
+  \label{tab:storage-comparison}
+  \begin{tabularx}{\linewidth}{@{} l c c X @{}}
+    \toprule
+    \textbf{Engine} & \textbf{Point Lookup} & \textbf{Write Amp.} & \textbf{Primary Workload Fit} \\
+    \midrule
+    B+Tree & $O(\log_B N)$ & High (page rewrite) & Point reads and low-latency range scans \\
+    Leveled LSM & $O(L \cdot p)$ & Moderate (compaction) & High-ingest time-series and KV logs \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{remark}
+Allocating \SI{10}{bits/key} to per-SSTable Bloom filters reduces unnecessary disk reads by roughly $99\%$ across non-matching levels.
+\end{remark}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

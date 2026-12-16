@@ -1,0 +1,17 @@
+% Reusable Snippet: Host CPU / DMA Engine / SAR ADC Protocol Sequence Diagram
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \node[seqactor blue] (cpu) at (0, 0) {Host CPU};
+  \node[seqactor teal] (dma) at (3.6, 0) {DMA Engine};
+  \node[seqactor amber] (adc) at (7.2, 0) {SAR ADC};
+
+  % Vertical lifelines
+  \draw[RuleHairline, dashed, line width=0.7pt] (cpu.south) -- (0, -3.5);
+  \draw[RuleHairline, dashed, line width=0.7pt] (dma.south) -- (3.6, -3.5);
+  \draw[RuleHairline, dashed, line width=0.7pt] (adc.south) -- (7.2, -3.5);
+
+  % Timed protocol messages
+  \seqmsg{0}{3.6}{-0.8}{cfg\_desc(len=64)}{DiagBlue}
+  \seqmsg{3.6}{7.2}{-1.45}{CS\_N=0, SCLK}{DiagTeal}
+  \seqret{7.2}{3.6}{-2.15}{MISO[15:0] (64x)}{DiagAmber}
+  \seqret{3.6}{0}{-2.95}{IRQ\_DMA\_DONE}{DiagCrimson}
+\end{tikzpicture}

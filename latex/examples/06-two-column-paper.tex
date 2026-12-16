@@ -1,0 +1,76 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage{primary-theme}
+\usepackage{primary-diagrams}
+
+\title{Deterministic Zero-Copy DMA Acquisition Controller for High-Rate SAR ADCs}
+\author{Aman Kumar\\{\small Department of Electrical Engineering, IIT Roorkee}}
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+High-throughput embedded acquisition pipelines often suffer interrupt jitter when host processors poll serial peripherals on every conversion. We present a deterministic finite-state DMA controller that decouples SPI framing from CPU execution, sustaining \SI{250}{\kilo\hertz} burst transfers with zero dropped frames and sub-microsecond interrupt coalescing.
+\end{abstract}
+
+\noindent\textbf{Index Terms---}DMA controller, finite state machine, SPI Mode 0, mixed-signal acquisition, RTL synthesis.
+
+\section{Introduction}
+
+Microcontroller-based instrumentation frequently pairs an external successive-approximation register (SAR) ADC with a serial peripheral interface~\cite{horowitz2015art}. Servicing a \SI{250}{\kilo\hertz} sample stream via per-sample interrupts consumes substantial CPU cycles in context-switch overhead. Offloading multi-byte frame acquisition to a lightweight hardware state machine eliminates polling jitter while preserving deterministic timing.
+
+\begin{figure*}[t]
+  \centering
+  \begin{minipage}[c]{0.49\textwidth}
+    \centering
+    \resizebox{\linewidth}{!}{\input{snippets/fsm.tex}}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.47\textwidth}
+    \centering
+    \resizebox{\linewidth}{!}{\input{snippets/sequence.tex}}
+  \end{minipage}
+  \caption{Controller architecture: (left) four-state RTL acquisition FSM; (right) synchronous burst handshake across Host CPU, DMA Engine, and SAR ADC.}
+  \label{fig:dma-fsm-seq}
+\end{figure*}
+
+\section{Controller Architecture}
+
+\Cref{fig:dma-fsm-seq} details the four-state controller (\pcode{IDLE}, \pcode{ADDR}, \pcode{XFER}, \pcode{DONE}) alongside its host-to-peripheral protocol sequence. Upon writing a 64-sample descriptor, the DMA engine asserts \pcode{CS\_N}, clocks out consecutive 16-bit frames, and raises a single coalesced \pcode{IRQ\_DMA\_DONE} interrupt upon completion.
+
+\begin{lstlisting}[language=SystemVerilog, caption={Next-state transition logic for the SPI DMA controller.}]
+always_comb begin
+  next_state = state;
+  case (state)
+    IDLE: if (start)     next_state = ADDR;
+    ADDR: if (ack)       next_state = XFER;
+    XFER: if (cnt == 0)  next_state = DONE;
+    DONE: if (irq_clr)   next_state = IDLE;
+    default:             next_state = IDLE;
+  endcase
+end
+\end{lstlisting}
+
+\section{Resource Evaluation}
+
+Synthesized on a mid-range FPGA fabric at \SI{100}{\mega\hertz}, the controller requires fewer than 140 LUTs and reduces host interrupt frequency by $64\times$ compared to byte-level ISR handling (\cref{tab:fpga-util}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Post-Implementation Utilization at \SI{100}{\mega\hertz}.}
+  \label{tab:fpga-util}
+  \begin{tabularx}{\linewidth}{@{} l r r @{}}
+    \toprule
+    \textbf{Metric} & \textbf{Polling ISR} & \textbf{DMA FSM} \\
+    \midrule
+    Interrupt Rate & \SI{250}{\kilo\hertz} & \SI{3.91}{\kilo\hertz} \\
+    CPU Overhead & $34.2\%$ & $1.1\%$ \\
+    Fabric Cost & 0 LUTs & 134 LUTs \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

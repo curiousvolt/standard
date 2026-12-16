@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+
+\usepackage{primary-theme}
+\usepackage{primary-diagrams}
+
+\title{Mixed-Signal Acquisition and Filter Architecture}
+\author{Aman Kumar}
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Transfer Function and Anti-Aliasing Stage}
+
+Before an analog sensor signal reaches a successive-approximation ADC, spectral content above the Nyquist frequency $f_N = f_s / 2$ must be attenuated to prevent aliasing~\cite{horowitz2015art}. A passive first-order $RC$ low-pass filter (\cref{fig:rc-filter}) yields a $-20\,\si{\decibel}/{\text{decade}}$ roll-off above its corner frequency:
+\begin{equation}
+  H(s) = \frac{V_{\text{out}}(s)}{V_{\text{in}}(s)} = \frac{1}{1 + sRC},
+  \qquad
+  f_c = \frac{1}{2\pi RC}.
+  \label{eq:rc-tf}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{snippets/circuits.tex}
+  \caption{Compact first-order passive anti-aliasing stage with source impedance, node probe $V_{\text{out}}$, and SAR ADC interface.}
+  \label{fig:rc-filter}
+\end{figure}
+
+\begin{remark}
+Select the shunt capacitor $C \ge 20 \cdot C_{\text{sample}}$ so charge redistribution during the ADC track-and-hold window induces less than $0.5\,\text{LSB}$ of voltage droop.
+\end{remark}
+
+\section{Time-Domain and Frequency-Domain Response}
+
+When buffering reactive lines with lightly damped amplifiers, parasitic inductance and load capacitance introduce ringing. For damping ratio $0 < \zeta < 1$, the normalized step response is
+\begin{equation}
+  y(t) = 1 - \frac{e^{-\zeta \omega_n t}}{\sqrt{1 - \zeta^2}}
+  \sin\!\left(\omega_d t + \arccos\zeta\right),
+  \qquad
+  \omega_d = \omega_n \sqrt{1 - \zeta^2}.
+  \label{eq:step-response}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{snippets/waveforms.tex}
+  \caption{Underdamped ($\zeta = 0.25$) versus critically damped ($\zeta = 1.0$) second-order step response.}
+  \label{fig:step-response}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      primarybode,
+      title={First-Order Low-Pass Bode Magnitude ($f_c = \SI{10}{\kilo\hertz}$)},
+      xmin=100, xmax=1000000,
+      ymin=-45, ymax=5,
+      ytick={0,-10,-20,-30,-40}
+    ]
+      \addplot[DiagBlue, line width=1.35pt, domain=100:1000000, samples=180]
+        {-10*log10(1 + (x/10000)^2)};
+      \addplot[DiagSlate, dashed, line width=0.8pt, domain=100:1000000, samples=2] {-3};
+      \addplot[only marks, mark=*, mark size=2pt, DiagCrimson] coordinates {(10000, -3.01)};
+      \plotcallout{15000}{-3.0}{west}{$f_c = \SI{10}{\kilo\hertz}\;(-3\,\si{\decibel})$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Log-frequency Bode magnitude curve showing the $-3\,\si{\decibel}$ corner at \SI{10}{\kilo\hertz} and $-20\,\si{\decibel}/{\text{decade}}$ roll-off.}
+  \label{fig:bode-plot}
+\end{figure}
+
+\section{Synchronous SPI Timing and Control Registers}
+
+Conversions begin on the falling edge of \pcode{CS\_N}. Serial bits shift out on falling \pcode{SCLK} edges and latch on rising edges (\textbf{SPI Mode 0}: $\text{CPOL}=0, \text{CPHA}=0$), as shown in \cref{fig:spi-timing,fig:system-arch}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{primarytiming}[0.76cm]{10}
+    \timinggrid{10}{4}
+    \timingrow{0}{CS\_N}
+    \timingrow{1}{SCLK}
+    \timingrow{2}{MISO[7:0]}
+    \timingrow{3}{DRDY}
+
+    \timingbit{0}{InkPrimary}{(0,1) -- (1,1) -- (1,0) -- (9.5,0) -- (9.5,1) -- (10.6,1)}
+    \timingclk{1}{9}
+    \timingbus{2}{1.5}{5.5}{0xA4 (MSB)}{DiagBlue}
+    \timingbus{2}{5.5}{9.5}{0x1F (LSB)}{DiagTeal}
+    \timingbit{3}{DiagAmber}{(0,0) -- (9.5,0) -- (9.5,1) -- (10.3,1) -- (10.3,0) -- (10.6,0)}
+
+    \timingcursor{1.0}{4}{Frame Start}
+    \timingcursor{9.5}{4}{Latch}
+  \end{primarytiming}
+  \caption{SPI Mode 0 multi-byte frame timing with valid \pcode{MISO} windows and \pcode{DRDY} strobe.}
+  \label{fig:spi-timing}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{snippets/systems.tex}
+  \caption{Mixed-signal acquisition chain and memory-mapped \pcode{ADC\_CTRL} bitfield register.}
+  \label{fig:system-arch}
+\end{figure}
+
+\begin{lstlisting}[language=C, caption={Firmware initialization for 16x oversampling and SPI Mode 0 DMA transfer.}]
+#include <stdint.h>
+
+#define ADC_CTRL_REG  (*(volatile uint32_t *)0x40012000UL)
+#define ADC_EN_BIT    (1UL << 0)
+#define ADC_OSR_16X   (4UL << 4)
+
+void adc_init_sampling(void) {
+    ADC_CTRL_REG = ADC_EN_BIT | ADC_OSR_16X;
+}
+\end{lstlisting}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

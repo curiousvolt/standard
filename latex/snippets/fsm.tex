@@ -1,0 +1,14 @@
+% Reusable Snippet: RTL SPI/DMA Controller Finite State Machine
+\begin{tikzpicture}[>=Stealth, shorten >=1pt, node distance=2.35cm, on grid, auto]
+  \node[pstate, initial, initial text={rst}] (idle) {IDLE};
+  \node[pstate active, right=of idle] (addr) {ADDR};
+  \node[pstate, right=of addr] (xfer) {XFER};
+  \node[pstate accept, right=of xfer] (done) {DONE};
+
+  \path[->, line width=0.75pt, font=\scriptsize\ttfamily]
+    (idle) edge node {start} (addr)
+    (addr) edge node {ack} (xfer)
+    (xfer) edge [loop above] node {cnt>0} (xfer)
+    (xfer) edge node {cnt==0} (done)
+    (done) edge [bend left=32] node[below] {irq\_clr} (idle);
+\end{tikzpicture}

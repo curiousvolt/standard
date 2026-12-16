@@ -1,0 +1,22 @@
+% Reusable Snippet: B+Tree Leaf-Page Split with Doubly-Linked Sibling Pointers
+\begin{tikzpicture}[node distance=0.9cm]
+  \node[bnode=3, draw=DiagBlue, fill=DiagBlue!8] (root)
+    {\nodepart{one} 18 \nodepart{two} 42 \nodepart{three} 67};
+
+  \node[bnode=3, draw=DiagTeal, fill=DiagTeal!8, below left=1.0cm and 1.1cm of root] (l1)
+    {\nodepart{one} 04 \nodepart{two} 11 \nodepart{three} 17};
+  \node[bnode=3, draw=DiagAmber, fill=DiagAmber!10, below=1.0cm of root] (l2)
+    {\nodepart{one} 18 \nodepart{two} 29 \nodepart{three} 35};
+  \node[bnode=3, draw=DiagTeal, fill=DiagTeal!8, below right=1.0cm and 1.1cm of root] (l3)
+    {\nodepart{one} 42 \nodepart{two} 51 \nodepart{three} 63};
+
+  \draw[parrow] (root.one south) -- (l1.north);
+  \draw[parrow] (root.two south) -- (l2.north);
+  \draw[parrow] (root.three south) -- (l3.north);
+
+  \draw[pbiarrow, draw=DiagTeal] (l1.east) -- (l2.west);
+  \draw[pbiarrow, draw=DiagTeal] (l2.east) -- (l3.west);
+
+  \node[font=\scriptsize\itshape, text=InkMuted, right=0.35cm of root] {Internal Index Page};
+  \node[font=\scriptsize\itshape, text=DiagAmber, below=0.22cm of l2] {Split Page (Promoted Key 42)};
+\end{tikzpicture}

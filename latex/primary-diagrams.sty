@@ -1,0 +1,323 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{primary-diagrams}[2026/12/16 v3.0.0 Classic Academic Diagram & Waveform Library]
+
+% ------------------------------------------------------------------------------
+% 1. Required Drawing, Circuit & Plot Packages
+% ------------------------------------------------------------------------------
+\RequirePackage{xcolor}
+\RequirePackage{siunitx}
+\RequirePackage{tikz}
+\RequirePackage[american]{circuitikz}
+\RequirePackage{pgfplots}
+
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{
+  arrows.meta,
+  positioning,
+  calc,
+  fit,
+  shapes.geometric,
+  shapes.multipart,
+  automata,
+  backgrounds,
+  decorations.pathreplacing
+}
+
+% Ensure semantic color tokens exist even if loaded standalone
+\providecolor{InkPrimary}{HTML}{000000}
+\providecolor{InkSecondary}{HTML}{27272A}
+\providecolor{InkMuted}{HTML}{52525B}
+\providecolor{RuleHairline}{HTML}{D4D4D8}
+\providecolor{RuleStrong}{HTML}{18181B}
+\providecolor{DiagBlue}{HTML}{1D4ED8}
+\providecolor{DiagTeal}{HTML}{0F766E}
+\providecolor{DiagAmber}{HTML}{B45309}
+\providecolor{DiagCrimson}{HTML}{B91C1C}
+\providecolor{DiagSlate}{HTML}{475569}
+
+% ------------------------------------------------------------------------------
+% 2. Rectangular Block & Architecture Primitives
+% ------------------------------------------------------------------------------
+\tikzset{
+  pblock/.style={
+    rectangle,
+    rounded corners=1.5pt,
+    minimum width=2.2cm,
+    minimum height=0.92cm,
+    align=center,
+    font=\footnotesize\bfseries,
+    text=InkPrimary,
+    fill=white,
+    draw=InkPrimary,
+    line width=0.75pt,
+    inner sep=5pt
+  },
+  pblock blue/.style={pblock, draw=DiagBlue, fill=DiagBlue!8},
+  pblock teal/.style={pblock, draw=DiagTeal, fill=DiagTeal!8},
+  pblock amber/.style={pblock, draw=DiagAmber, fill=DiagAmber!10},
+  pblock crimson/.style={pblock, draw=DiagCrimson, fill=DiagCrimson!8},
+  pblock slate/.style={pblock, draw=DiagSlate, fill=DiagSlate!8},
+  pcontainer/.style={
+    rectangle,
+    rounded corners=2pt,
+    draw=DiagSlate,
+    dashed,
+    line width=0.65pt,
+    fill=DiagSlate!4,
+    inner sep=8pt
+  },
+  parrow/.style={-{Stealth[length=4.5pt,width=3.5pt]}, draw=InkPrimary, line width=0.75pt},
+  pbiarrow/.style={{Stealth[length=4.5pt,width=3.5pt]}-{Stealth[length=4.5pt,width=3.5pt]}, draw=InkPrimary, line width=0.75pt},
+  pdasharrow/.style={-{Stealth[length=4.5pt,width=3.5pt]}, draw=DiagSlate, dashed, line width=0.75pt}
+}
+
+% ------------------------------------------------------------------------------
+% 3. Computer Science Data Structure Primitives (Trees, Graphs, Arrays)
+% ------------------------------------------------------------------------------
+\tikzset{
+  bnode/.style={
+    rectangle split,
+    rectangle split horizontal,
+    rectangle split parts=#1,
+    draw=DiagBlue,
+    fill=DiagBlue!6,
+    line width=0.75pt,
+    font=\footnotesize\ttfamily,
+    minimum height=0.62cm,
+    inner sep=4pt
+  },
+  bnode/.default=3,
+  gvertex/.style={
+    circle,
+    draw=InkPrimary,
+    fill=white,
+    line width=0.8pt,
+    minimum size=0.72cm,
+    font=\footnotesize\bfseries,
+    inner sep=1pt
+  },
+  gvertex active/.style={gvertex, draw=DiagBlue, fill=DiagBlue!10, text=DiagBlue},
+  gvertex done/.style={gvertex, draw=DiagTeal, fill=DiagTeal!10, text=DiagTeal},
+  arrbox/.style={
+    rectangle,
+    draw=InkPrimary,
+    fill=white,
+    line width=0.7pt,
+    minimum width=0.75cm,
+    minimum height=0.62cm,
+    font=\footnotesize\ttfamily,
+    inner sep=2pt
+  },
+  arrbox active/.style={arrbox, draw=DiagAmber, fill=DiagAmber!12},
+  arrbox done/.style={arrbox, draw=DiagTeal, fill=DiagTeal!10}
+}
+
+% Memory-Mapped Register Bitfield Macro:
+% \regfield{x_start}{x_end}{msb_label}{lsb_label}{field_name}{color_token}
+\newcommand{\regfield}[6]{%
+  \draw[#6, fill=#6!10, line width=0.75pt] (#1,0) rectangle (#2,0.65);
+  \node[font=\scriptsize\ttfamily\bfseries, text=InkPrimary] at ({0.5*(#1+#2)}, 0.325) {#5};
+  \node[font=\tiny\ttfamily, text=InkMuted, anchor=south west] at (#1, 0.68) {#3};
+  \ifx\relax#4\relax\else
+    \node[font=\tiny\ttfamily, text=InkMuted, anchor=south east] at (#2, 0.68) {#4};
+  \fi
+}
+
+% ------------------------------------------------------------------------------
+% 4. CircuiTikZ Compact Academic Styling
+% ------------------------------------------------------------------------------
+\ctikzset{
+  bipoles/thickness=1.05,
+  monopoles/ground/thickness=1.05,
+  nodes width=0.045,
+  color=InkPrimary
+}
+
+\tikzset{
+  vprobe/.style={text=DiagAmber, font=\footnotesize\bfseries},
+  iprobe/.style={text=DiagCrimson, font=\footnotesize\bfseries},
+  circuit note/.style={
+    font=\scriptsize,
+    text=InkSecondary,
+    draw=DiagSlate!60,
+    fill=white,
+    rounded corners=1.5pt,
+    inner sep=3pt
+  }
+}
+
+% ------------------------------------------------------------------------------
+% 5. PGFPlots Linear & Log-Scale Bode Waveform Presets
+% ------------------------------------------------------------------------------
+\pgfplotscreateplotcyclelist{primarycycle}{
+  {DiagBlue, line width=1.25pt},
+  {DiagTeal, line width=1.25pt},
+  {DiagCrimson, line width=1.2pt},
+  {DiagAmber, line width=1.2pt},
+  {DiagSlate, line width=1.0pt, dashed}
+}
+
+\pgfplotsset{
+  primaryplot/.style={
+    width=0.86\linewidth,
+    height=5.2cm,
+    axis lines=left,
+    axis line style={InkPrimary, line width=0.7pt},
+    tick style={InkPrimary, line width=0.55pt},
+    tick label style={font=\scriptsize, text=InkSecondary},
+    label style={font=\footnotesize\bfseries, text=InkPrimary},
+    title style={font=\small\bfseries, text=InkPrimary, yshift=2pt},
+    grid=both,
+    major grid style={RuleHairline, line width=0.45pt},
+    minor grid style={RuleHairline!60, dotted, line width=0.35pt},
+    legend style={
+      font=\scriptsize,
+      draw=RuleHairline,
+      fill=white,
+      rounded corners=1.5pt,
+      cells={anchor=west}
+    },
+    cycle list name=primarycycle
+  },
+  primarybode/.style={
+    primaryplot,
+    xmode=log,
+    log basis x=10,
+    xlabel={Frequency $f$ (\si{\hertz})},
+    ylabel={Magnitude $|H(j2\pi f)|$ (\si{\decibel})}
+  }
+}
+
+% Plot annotation callout badge: \plotcallout{x}{y}{anchor}{text}
+\newcommand{\plotcallout}[4]{%
+  \node[
+    font=\scriptsize\bfseries,
+    text=DiagCrimson,
+    fill=white,
+    draw=DiagCrimson,
+    rounded corners=1.5pt,
+    inner sep=2.2pt,
+    anchor=#3
+  ] at (axis cs:#1,#2) {#4};
+}
+
+% ------------------------------------------------------------------------------
+% 6. Digital Logic & Bus Timing Diagram Primitives
+% ------------------------------------------------------------------------------
+\newenvironment{primarytiming}[2][0.72cm]{%
+  \begin{tikzpicture}[x=#1, y=0.60cm, line cap=round, line join=round]
+  \def\timing@maxcycles{#2}
+}{%
+  \end{tikzpicture}%
+}
+
+\newcommand{\timinggrid}[2]{%
+  \foreach \c in {0,1,...,#1} {%
+    \draw[RuleHairline, dashed, line width=0.4pt]
+      (\c, 0.72) -- (\c, {-(#2 - 1)*1.45 - 0.72});
+    \node[font=\tiny\ttfamily, text=InkMuted] at (\c, 1.05) {\c};
+  }%
+}
+
+\newcommand{\timingrow}[2]{%
+  \node[anchor=east, font=\footnotesize\ttfamily\bfseries, text=InkPrimary]
+    at (-0.32, {-(#1)*1.45}) {#2};
+}
+
+\newcommand{\timingclk}[2]{%
+  \pgfmathsetmacro{\ybase}{-(#1)*1.45 - 0.36}
+  \pgfmathsetmacro{\yhigh}{-(#1)*1.45 + 0.36}
+  \draw[DiagCrimson, line width=1.0pt] (0, \ybase)
+  \foreach \c in {0,...,#2} {%
+    -- (\c, \ybase) -- (\c, \yhigh) -- ({\c + 0.5}, \yhigh) -- ({\c + 0.5}, \ybase)
+  } -- ({#2 + 1}, \ybase);
+}
+
+\newcommand{\timingbit}[3]{%
+  \begin{scope}[shift={(0, {-(#1)*1.45 - 0.36})}, yscale=0.72]
+    \draw[#2, line width=1.05pt] #3;
+  \end{scope}
+}
+
+\newcommand{\timingbus}[5]{%
+  \pgfmathsetmacro{\ymid}{-(#1)*1.45}
+  \pgfmathsetmacro{\ytop}{\ymid + 0.36}
+  \pgfmathsetmacro{\ybot}{\ymid - 0.36}
+  \pgfmathsetmacro{\tleft}{#2 + 0.14}
+  \pgfmathsetmacro{\tright}{#3 - 0.14}
+  \fill[#5!10]
+    (#2, \ymid) -- (\tleft, \ytop) -- (\tright, \ytop) --
+    (#3, \ymid) -- (\tright, \ybot) -- (\tleft, \ybot) -- cycle;
+  \draw[#5, line width=0.95pt]
+    (#2, \ymid) -- (\tleft, \ytop) -- (\tright, \ytop) --
+    (#3, \ymid) -- (\tright, \ybot) -- (\tleft, \ybot) -- cycle;
+  \node[font=\scriptsize\ttfamily\bfseries, text=InkPrimary]
+    at ({0.5*(#2 + #3)}, \ymid) {#4};
+}
+
+\newcommand{\timingcursor}[3]{%
+  \draw[DiagAmber, line width=0.85pt, densely dashed]
+    (#1, 0.82) -- (#1, {-(#2 - 1)*1.45 - 0.72});
+  \node[
+    font=\tiny\bfseries,
+    text=DiagAmber,
+    fill=white,
+    draw=DiagAmber,
+    rounded corners=1.2pt,
+    inner sep=1.8pt
+  ] at (#1, 1.50) {#3};
+}
+
+% Setup/hold window highlight around clock edge: \timingsetuphold{x_clk}{t_su}{t_h}{y_low}{y_high}
+\newcommand{\timingsetuphold}[5]{%
+  \fill[DiagAmber!14] ({#1-#2}, #4) rectangle ({#1+#3}, #5);
+  \draw[DiagCrimson, dashed, line width=0.7pt] (#1, #4) -- (#1, #5);
+  \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, DiagAmber, line width=0.6pt]
+    ({#1-#2}, {#5+0.25}) -- (#1, {#5+0.25}) node[midway, above, font=\tiny] {$t_{\text{su}}$};
+  \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, DiagBlue, line width=0.6pt]
+    (#1, {#5+0.25}) -- ({#1+#3}, {#5+0.25}) node[midway, above, font=\tiny] {$t_{\text{h}}$};
+}
+
+% ------------------------------------------------------------------------------
+% 7. Finite State Machine (FSM) & Protocol Sequence Primitives
+% ------------------------------------------------------------------------------
+\tikzset{
+  pstate/.style={
+    state,
+    minimum size=1.05cm,
+    font=\scriptsize\ttfamily\bfseries,
+    text=InkPrimary,
+    fill=white,
+    draw=DiagBlue,
+    line width=0.85pt
+  },
+  pstate accept/.style={pstate, accepting, draw=DiagTeal, fill=DiagTeal!8},
+  pstate active/.style={pstate, draw=DiagAmber, fill=DiagAmber!10},
+  seqactor/.style={
+    rectangle,
+    rounded corners=1.5pt,
+    minimum width=1.9cm,
+    minimum height=0.62cm,
+    font=\scriptsize\bfseries,
+    text=InkPrimary,
+    fill=white,
+    draw=InkPrimary,
+    line width=0.75pt
+  },
+  seqactor blue/.style={seqactor, draw=DiagBlue, fill=DiagBlue!8},
+  seqactor teal/.style={seqactor, draw=DiagTeal, fill=DiagTeal!8},
+  seqactor amber/.style={seqactor, draw=DiagAmber, fill=DiagAmber!10},
+  seqactor crimson/.style={seqactor, draw=DiagCrimson, fill=DiagCrimson!8}
+}
+
+% Synchronous message arrow between lifelines: \seqmsg{x1}{x2}{y}{label}{color}
+\newcommand{\seqmsg}[5]{%
+  \draw[-{Stealth[length=4.5pt,width=3.5pt]}, #5, line width=0.8pt]
+    (#1, #3) -- (#2, #3) node[midway, above=1.5pt, font=\scriptsize\ttfamily, text=InkPrimary] {#4};
+}
+
+% Dashed return/ack arrow between lifelines: \seqret{x1}{x2}{y}{label}{color}
+\newcommand{\seqret}[5]{%
+  \draw[-{Stealth[length=4.5pt,width=3.5pt]}, #5, dashed, line width=0.75pt]
+    (#1, #3) -- (#2, #3) node[midway, above=1.5pt, font=\scriptsize\ttfamily, text=InkSecondary] {#4};
+}

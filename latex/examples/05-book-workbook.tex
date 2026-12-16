@@ -1,0 +1,91 @@
+\documentclass[11pt,openany]{book}
+
+\usepackage[book]{primary-theme}
+\usepackage{primary-diagrams}
+\usepackage{imakeidx}
+
+\makeindex[columns=2, title=Index, intoc]
+
+\title{Computer Systems: Foundations and Workbook}
+\author{Aman Kumar}
+\date{December 2026}
+
+\begin{document}
+
+\frontmatter
+\maketitle
+\tableofcontents
+
+\mainmatter
+\setcounter{chapter}{3}
+\chapter{Memory Hierarchy and Caching}
+\index{memory hierarchy}
+
+\begin{quote}
+\itshape This chapter develops quantitative models for cache performance, analyzes temporal and spatial locality, and concludes with structured hardware design exercises.
+\end{quote}
+
+\section{Principle of Locality}
+\index{locality!temporal}\index{locality!spatial}
+
+Processor clock speeds have historically outpaced main DRAM access latency by more than an order of magnitude~\cite{hennessy2019architecture}. To bridge this gap without incurring the area and power cost of large static RAM arrays, computer architects exploit two empirical program behaviors: \emph{temporal locality} (recently referenced addresses are likely to be referenced again soon) and \emph{spatial locality} (addresses adjacent to a referenced address are likely to be accessed shortly thereafter).
+
+\begin{definition}[Average Memory Access Time]
+\index{AMAT|textbf}\index{cache!hit time}\index{cache!miss penalty}
+For a single-level cache with hit time $t_{\text{hit}}$, miss rate $m \in [0, 1]$, and miss penalty $t_{\text{miss}}$, the Average Memory Access Time (AMAT) is defined as
+\begin{equation}
+  \text{AMAT} = t_{\text{hit}} + m \cdot t_{\text{miss}}.
+  \label{eq:amat}
+\end{equation}
+\end{definition}
+
+\begin{bookhighlight}[Key Architectural Takeaway]
+Reducing miss rate $m$ by increasing associativity or capacity can inadvertently raise $t_{\text{hit}}$. Always evaluate cache changes through end-to-end \cref{eq:amat} rather than miss rate in isolation.
+\end{bookhighlight}
+
+\section{Cache Organization and Tag Matching}
+\index{cache!set-associative}\index{write-back}
+
+A $C$-byte, $A$-way set-associative cache with block size $B$ partitions memory addresses into a byte offset ($\log_2 B$ bits), a set index ($\log_2(C / (B \cdot A))$ bits), and the upper tag bits.
+
+\begin{example}[L1 Data Cache Address Partitioning]
+Consider a \SI{32}{\kibi\byte}, 8-way set-associative L1 cache with \SI{64}{\byte} lines on a 48-bit physical address space. The number of sets is $S = 32768 / (64 \times 8) = 64$, requiring $6$ index bits, $6$ block-offset bits, and $48 - 12 = 36$ tag bits.
+\end{example}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Typical Multi-Level Memory Hierarchy Characteristics.}
+  \label{tab:hierarchy}
+  \begin{tabularx}{\linewidth}{@{} l c c X @{}}
+    \toprule
+    \textbf{Level} & \textbf{Capacity} & \textbf{Access Latency} & \textbf{Typical Policy} \\
+    \midrule
+    L1 Data Cache & \SI{32}{\kibi\byte}--\SI{64}{\kibi\byte} & 4 cycles & Write-back, write-allocate \\
+    L2 Unified Cache & \SI{256}{\kibi\byte}--\SI{1}{\mebi\byte} & 12--14 cycles & Non-inclusive, pipelined \\
+    L3 Shared LLC & \SI{8}{\mebi\byte}--\SI{64}{\mebi\byte} & 40--50 cycles & Directory-coherent slices \\
+    Main DRAM & \SI{16}{\gibi\byte}--\SI{128}{\gibi\byte} & 200+ cycles & Row-buffer open-page \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Exercises}
+\index{exercises!cache latency|textit}
+
+\begin{enumerate}
+  \item A processor features an L1 cache with $t_{\text{hit}} = \SI{1}{cycle}$ and $m_1 = 4\%$, backed by an L2 cache with $t_{\text{L2}} = \SI{10}{cycles}$, local miss rate $m_2 = 20\%$, and DRAM miss penalty $t_{\text{DRAM}} = \SI{180}{cycles}$.
+  \begin{enumerate}
+    \item Compute the two-level AMAT in clock cycles.
+    \item Determine the maximum allowable L1 hit time increase if doubling associativity cuts $m_1$ to $3\%$.
+  \end{enumerate}
+  \workbooklines{4}
+
+  \item Explain why increasing cache line size $B$ initially decreases compulsory misses but eventually increases conflict misses and miss penalty.
+  \workbooklines{3}
+\end{enumerate}
+
+\backmatter
+\bibliographystyle{plain}
+\bibliography{references}
+\printindex
+
+\end{document}
