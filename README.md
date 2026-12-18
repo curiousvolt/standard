@@ -1,8 +1,8 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/wordmark-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/wordmark-light.svg" />
-    <img alt="Vellum" src="./assets/wordmark-light.svg" width="360" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/logo-light.svg" />
+    <img alt="Vellum" src="./assets/logo-light.svg" width="340" />
   </picture>
 
   <p>

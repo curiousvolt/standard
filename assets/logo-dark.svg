@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 72" width="340" height="72">
+  <!-- Geometric Vellum icon mark in Primary dark tokens -->
+  <g transform="translate(72, 11.5) scale(1.42)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M27 15v6a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6V11a6 6 0 0 1 6-6h6" stroke="#d4a024" stroke-width="2.8"/>
+    <path d="M11.5 14 16 21.5 20.5 14" stroke="#d4a024" stroke-width="2.8"/>
+    <path d="m24 4.2 3.8 3.8-3.8 3.8-3.8-3.8z" fill="#cf5c55"/>
+  </g>
+
+  <!-- Clean geometric sans lockup -->
+  <text x="128" y="50" font-family="'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="44" font-weight="600" letter-spacing="-0.025em" fill="#f7f2e7">Vellum</text>
+</svg>
